@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Multi-disciplinary artist portfolio showcasing visual art, installations, and creative work." />
+    <meta name="keywords" content="artist, portfolio, visual art, installation, multi-disciplinary, contemporary art" />
+    <meta property="og:title" content="Enter the myth" />
+    <meta property="og:description" content="Multi-disciplinary artist portfolio" />
+    <meta property="og:type" content="website" />
+    <title>Enter the myth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(40,20,60,0.7) 50%, rgba(0,0,0,0.85) 100%),
+                        url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23d4af37" opacity="0.6"/><circle cx="16" cy="16" r="8" fill="%234B0082"/><circle cx="16" cy="16" r="4" fill="%2300CED1"/><circle cx="18" cy="14" r="2" fill="white"/></svg>'), auto;
+        }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .lightbox { display: none; position: fixed; z-index: 999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); }
+        .lightbox.active { display: flex; align-items: center; justify-content: center; }
+        .lightbox img { max-width: 90%; max-height: 90vh; object-fit: contain; }
+        .parallax-hero { will-change: transform; }
+
+        /* Vintage accent colors */
+        .accent-gold { color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        a:hover { color: #d4af37; }
+
+        /* Custom peacock eye cursor for links and buttons */
+        a, button {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23d4af37" opacity="0.8"/><circle cx="16" cy="16" r="8" fill="%234B0082"/><circle cx="16" cy="16" r="4" fill="%2300CED1"/><circle cx="18" cy="14" r="2" fill="white"/></svg>'), pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white antialiased">
+
+<!-- Navigation -->
+<nav id="nav" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#hero" class="text-xl font-semibold tracking-tight">Enter the myth</a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-6 text-sm">
+            <a href="#about" class="hover:opacity-60 transition">About</a>
+            <a href="#collages" class="hover:opacity-60 transition">Digital Collages</a>
+            <a href="#writings" class="hover:opacity-60 transition">Writings</a>
+            <a href="#book" class="hover:opacity-60 transition">Book</a>
+            <a href="#cooperation" class="hover:opacity-60 transition">Cooperation</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-neutral-800">
+        <div class="px-6 py-4 flex flex-col gap-4">
+            <a href="#about" class="hover:opacity-60 transition">About</a>
+            <a href="#collages" class="hover:opacity-60 transition">Digital Collages</a>
+            <a href="#writings" class="hover:opacity-60 transition">Writings</a>
+            <a href="#book" class="hover:opacity-60 transition">Book</a>
+            <a href="#cooperation" class="hover:opacity-60 transition">Cooperation</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center">
+    <img
+            id="hero-img"
+            src="https://images.unsplash.com/photo-1544894079-e81a9eb1da8b?auto=format&fit=crop&w=1600&q=80"
+            alt="Wolf howling at the moon"
+            class="parallax-hero absolute inset-0 w-full h-full object-cover opacity-35"
+            loading="eager"
+    />
+    <div class="relative text-center px-6">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+            Channeling the Unseen.<br/>Threading the Myth.
+        </h1>
+        <p class="text-lg md:text-xl max-w-xl mx-auto opacity-80">
+            Multi-disciplinary artist weaving mythic narratives through digital collages, words, and visual storytelling.
+        </p>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-24">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="fade-in flex flex-col md:flex-row items-center gap-10">
+            <!-- Square frame with mythic image -->
+            <div class="relative w-72 h-72 md:w-80 md:h-80 flex-shrink-0">
+                <div class="absolute inset-0 border-2 border-amber-600/50 rounded-lg"></div>
+                <div class="absolute inset-2 border border-amber-600/30 rounded-lg overflow-hidden">
+                    <img
+                        src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=800&q=80"
+                        alt="Mythic vintage celestial pattern"
+                        class="w-full h-full object-cover"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-purple-900/20"></div>
+                </div>
+                <!-- Corner accents -->
+                <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-amber-500"></div>
+                <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-amber-500"></div>
+                <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-amber-500"></div>
+                <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-amber-500"></div>
+            </div>
+
+            <!-- Artist bio -->
+            <div class="text-center md:text-left">
+                <h3 class="text-2xl font-semibold mb-4 accent-gold">Monica Moon</h3>
+                <p class="text-lg leading-relaxed opacity-80 mb-4">
+                    Multi-disciplinary artist weaving mythic narratives through digital collages, poetry, and visual storytelling.
+                </p>
+                <p class="leading-relaxed opacity-70">
+                    My work lives somewhere between instinct and intention. I don't chase trends—I follow tension, silence, obsession. Every piece is a residue of something I couldn't ignore. Rooted in folklore and dreams, I create worlds that feel both ancient and unborn.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Digital Collages -->
+<section id="collages" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-semibold mb-8 text-center fade-in">Digital Collages</h2>
+        <p class="text-center opacity-80 mb-14 max-w-2xl mx-auto fade-in">
+            Visual narratives layered with myth, memory, and mystery. Each piece is a portal into forgotten stories and reimagined worlds.
+        </p>
+
+        <div id="gallery" class="grid md:grid-cols-3 gap-10">
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1518276780006-c85b06fa3c11?auto=format&fit=crop&w=800&q=80"
+                            alt="Mythic Memories Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Mythic Memories</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80"
+                            alt="Forgotten Fragments Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Forgotten Fragments</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80"
+                            alt="Lunar Echoes Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Lunar Echoes</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+                            alt="Vintage Dreams Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Vintage Dreams</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1464618663641-bbdd760ae84a?auto=format&fit=crop&w=800&q=80"
+                            alt="Mysterious Narratives Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Mysterious Narratives</p>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="aspect-square overflow-hidden rounded-xl">
+                    <img
+                            src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80"
+                            alt="Timeless Tales Digital Collage"
+                            class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer"
+                            loading="lazy"
+                    />
+                </div>
+                <p class="mt-3 text-sm opacity-60 text-center">Timeless Tales</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statement -->
+<section class="py-28 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <blockquote class="fade-in text-2xl md:text-3xl font-light italic leading-relaxed opacity-90">
+            "I remember worlds I forgot about."
+        </blockquote>
+    </div>
+</section>
+
+<!-- Writings -->
+<section id="writings" class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-3xl font-semibold mb-8 text-center fade-in">Writings</h2>
+        <p class="text-center opacity-80 mb-14 max-w-2xl mx-auto fade-in">
+            Words that surface from the depths of memory and myth. Fragments of poetry, prose, and reflections.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="fade-in p-6 border-2 border-white rounded-lg hover:bg-white/5 transition">
+                <h3 class="text-xl font-semibold mb-3">The Language of Forgetting</h3>
+                <p class="opacity-70 text-sm mb-4">A meditation on memory, words, and the spaces between what we remember and what we've lost.</p>
+                <a href="#" class="text-sm opacity-60 hover:opacity-100 transition">Read more →</a>
+            </div>
+
+            <div class="fade-in p-6 border-2 border-white rounded-lg hover:bg-white/5 transition">
+                <h3 class="text-xl font-semibold mb-3">Lunar Chronicles</h3>
+                <p class="opacity-70 text-sm mb-4">Poetic fragments inspired by cycles of the moon and the quiet pull of celestial rhythms.</p>
+                <a href="#" class="text-sm opacity-60 hover:opacity-100 transition">Read more →</a>
+            </div>
+
+            <div class="fade-in p-6 border-2 border-white rounded-lg hover:bg-white/5 transition">
+                <h3 class="text-xl font-semibold mb-3">Mythic Fragments</h3>
+                <p class="opacity-70 text-sm mb-4">Stories that exist between reality and dream, ancient and contemporary, personal and universal.</p>
+                <a href="#" class="text-sm opacity-60 hover:opacity-100 transition">Read more →</a>
+            </div>
+
+            <div class="fade-in p-6 border-2 border-white rounded-lg hover:bg-white/5 transition">
+                <h3 class="text-xl font-semibold mb-3">Notes on Silence</h3>
+                <p class="opacity-70 text-sm mb-4">Reflections on the creative process, the necessity of quiet, and finding meaning in emptiness.</p>
+                <a href="#" class="text-sm opacity-60 hover:opacity-100 transition">Read more →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Book -->
+<section id="book" class="py-24 bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-semibold mb-8 fade-in">Published Book</h2>
+        <div class="fade-in max-w-2xl mx-auto">
+            <div class="mb-8">
+                <div class="inline-block mb-6 relative">
+                    <div class="w-64 h-80 rounded-lg shadow-2xl mx-auto overflow-hidden relative bg-black">
+                        <!-- Occult background texture -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-neutral-900 via-black to-neutral-900"></div>
+
+                        <!-- Occult symbols and design -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <!-- Top ornament -->
+                            <div class="absolute top-4 w-32 h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
+
+                            <!-- All-seeing eye symbol -->
+                            <svg class="w-28 h-28 mt-6" viewBox="0 0 100 100">
+                                <!-- Outer triangle -->
+                                <polygon points="50,10 90,80 10,80" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+                                <!-- Eye outline -->
+                                <ellipse cx="50" cy="50" rx="22" ry="14" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+                                <!-- Iris -->
+                                <circle cx="50" cy="50" r="8" fill="none" stroke="#d4af37" stroke-width="1"/>
+                                <!-- Pupil -->
+                                <circle cx="50" cy="50" r="4" fill="#d4af37"/>
+                                <!-- Rays -->
+                                <line x1="50" y1="30" x2="50" y2="20" stroke="#d4af37" stroke-width="1"/>
+                                <line x1="35" y1="35" x2="28" y2="28" stroke="#d4af37" stroke-width="1"/>
+                                <line x1="65" y1="35" x2="72" y2="28" stroke="#d4af37" stroke-width="1"/>
+                            </svg>
+
+                            <!-- Moon phases -->
+                            <div class="flex gap-2 mt-4">
+                                <div class="w-3 h-3 rounded-full border border-amber-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500/50"></div>
+                                <div class="w-3 h-3 rounded-full border border-amber-500"></div>
+                            </div>
+
+                            <!-- Decorative line -->
+                            <div class="w-24 h-px bg-amber-500/50 mt-4"></div>
+                        </div>
+
+                        <!-- Book title overlay -->
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-center">
+                            <h3 class="text-base font-serif leading-tight text-amber-100 tracking-wider uppercase">The Ink That<br/>Stains The Soul</h3>
+                            <div class="w-16 h-px bg-amber-500/50 mx-auto mt-3 mb-2"></div>
+                            <p class="text-xs text-amber-200/70 tracking-widest">M.M.</p>
+                        </div>
+
+                        <!-- Ornate border -->
+                        <div class="absolute inset-2 border border-amber-600/40 rounded"></div>
+                        <div class="absolute inset-0 border-2 border-amber-700/60 rounded-lg"></div>
+
+                        <!-- Corner accents -->
+                        <div class="absolute top-1 left-1 w-4 h-4 border-t border-l border-amber-500"></div>
+                        <div class="absolute top-1 right-1 w-4 h-4 border-t border-r border-amber-500"></div>
+                        <div class="absolute bottom-1 left-1 w-4 h-4 border-b border-l border-amber-500"></div>
+                        <div class="absolute bottom-1 right-1 w-4 h-4 border-b border-r border-amber-500"></div>
+                    </div>
+                </div>
+            </div>
+            <h3 class="text-2xl font-semibold mb-4">The Ink That Stains The Soul</h3>
+            <p class="opacity-80 mb-8 leading-relaxed">
+                A collection of poetry and prose exploring memory, myth, and the mysterious landscapes of the subconscious.
+                Journey through layered narratives where past and present intertwine.
+            </p>
+            <a
+                href="https://www.amazon.com"
+                target="_blank"
+                rel="noopener"
+                class="inline-block bg-white text-black px-10 py-4 rounded-full hover:bg-opacity-90 transition duration-300 font-semibold"
+            >
+                Available on Amazon
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Cooperation -->
+<section id="cooperation" class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-3xl font-semibold mb-8 text-center fade-in">Cooperation & Shared Ideas</h2>
+        <p class="text-center opacity-80 mb-14 max-w-2xl mx-auto fade-in">
+            Art thrives in collaboration. Open to partnerships, creative exchanges, and co-creating meaningful work together.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="fade-in text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white bg-opacity-10 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        <circle cx="12" cy="12" r="5" opacity="0.7"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">Collaborative Projects</h3>
+                <p class="text-sm opacity-70">Join forces on visual narratives, installations, or multi-disciplinary works.</p>
+            </div>
+
+            <div class="fade-in text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white bg-opacity-10 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.5 2 5.5 4.5 5 8c-.5 3.5 1.5 7 4.5 9 1 .5 2 1 2.5 1 .5 0 1.5-.5 2.5-1 3-2 5-5.5 4.5-9-.5-3.5-3.5-6-7-6zm0 15c-1 0-2-.5-3-1.5-2-2-3-4.5-2.5-7C7 6 9 4 12 4s5 2 5.5 4.5c.5 2.5-.5 5-2.5 7-1 1-2 1.5-3 1.5z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">Creative Exchanges</h3>
+                <p class="text-sm opacity-70">Share ideas, techniques, and inspirations in the spirit of mutual growth.</p>
+            </div>
+
+            <div class="fade-in text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white bg-opacity-10 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" opacity="0.8"/>
+                        <circle cx="16" cy="8" r="5" opacity="0.9"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">Commissions</h3>
+                <p class="text-sm opacity-70">Custom digital collages and visual work tailored to your vision and story.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12 fade-in">
+            <p class="opacity-80 mb-6">Interested in collaborating?</p>
+            <a href="#contact" class="inline-block border border-white px-10 py-3 rounded-full hover:bg-white hover:text-black transition duration-300">
+                Let's Connect
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 text-center">
+    <!-- Social Links -->
+    <div class="flex justify-center gap-6 mb-6">
+        <a href="https://instagram.com/artistname" target="_blank" rel="noopener" class="opacity-60 hover:opacity-100 transition">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+        </a>
+        <a href="https://twitter.com/artistname" target="_blank" rel="noopener" class="opacity-60 hover:opacity-100 transition">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        </a>
+    </div>
+
+    <p class="text-sm opacity-50">© 2026 — All work remains mine.</p>
+</footer>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="absolute top-8 right-8 text-white text-4xl hover:opacity-60 transition z-10">&times;</button>
+    <button id="lightbox-prev" class="absolute left-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:opacity-60 transition z-10">&lsaquo;</button>
+    <button id="lightbox-next" class="absolute right-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:opacity-60 transition z-10">&rsaquo;</button>
+    <img id="lightbox-img" src="" alt="Full size artwork" />
+</div>
+
+<script>
+// Mobile menu toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+});
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+    });
+});
+
+// Sticky nav background on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        nav.classList.add('bg-black', 'bg-opacity-90', 'backdrop-blur-md', 'border-b', 'border-neutral-800');
+    } else {
+        nav.classList.remove('bg-black', 'bg-opacity-90', 'backdrop-blur-md', 'border-b', 'border-neutral-800');
+    }
+});
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxClose = document.getElementById('lightbox-close');
+const lightboxPrev = document.getElementById('lightbox-prev');
+const lightboxNext = document.getElementById('lightbox-next');
+let currentImageIndex = 0;
+const galleryImages = document.querySelectorAll('#gallery img');
+
+galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => {
+        currentImageIndex = index;
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+});
+
+lightboxClose.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = 'auto';
+});
+
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+});
+
+lightboxPrev.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentImageIndex].src;
+});
+
+lightboxNext.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentImageIndex].src;
+});
+
+document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    } else if (e.key === 'ArrowLeft') {
+        currentImageIndex = (currentImageIndex - 1 + visibleImages.length) % visibleImages.length;
+        lightboxImg.src = visibleImages[currentImageIndex].src;
+    } else if (e.key === 'ArrowRight') {
+        currentImageIndex = (currentImageIndex + 1) % visibleImages.length;
+        lightboxImg.src = visibleImages[currentImageIndex].src;
+    }
+});
+
+// Scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Parallax effect on hero image
+const heroImg = document.getElementById('hero-img');
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    if (scrolled < window.innerHeight) {
+        heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
+    }
+});
+</script>
+
+</body>
+</html>
